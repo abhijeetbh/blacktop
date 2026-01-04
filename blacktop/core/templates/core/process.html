@@ -1,0 +1,99 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Data Processing Pipeline</h2>
+
+<div class="card">
+  <h3>Upload Dataset</h3>
+  <form id="uploadForm" action="{% url 'core:upload_file' %}" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <label>Select CSV or Excel File:</label>
+    <input type="file" name="file" accept=".csv,.xlsx,.xls" />
+    <button type="submit">Upload</button>
+  </form>
+</div>
+
+<div class="section">
+  <div class="section-title">Select & Configure Pipeline</div>
+  <label>Data File:</label>
+  <select id="filename" class="mb-15"></select>
+
+  <div class="filter-box">
+    <h4>Add Filters</h4>
+    <div class="flex-row">
+      <div class="flex-col">
+        <label>Column:</label>
+        <select id="op_col"></select>
+      </div>
+      <div class="flex-col">
+        <label>Filter Type:</label>
+        <select id="op_type" class="mb-5">
+          <option value="lowpass">Low Pass (Smooth)</option>
+          <option value="highpass">High Pass (Edge)</option>
+          <option value="kalman">Kalman Filter</option>
+          <option value="fft">FFT (Frequency)</option>
+        </select>
+      </div>
+      <div class="flex-col flex-end">
+        <button id="addOp" type="button">Add Filter</button>
+      </div>
+    </div>
+  </div>
+
+  <h4>Active Filters</h4>
+  <ul id="opsList" class="ops-list"></ul>
+
+  <button id="run" class="btn btn-block btn-lg">Run Pipeline & Download</button>
+</div>
+
+<script>
+const ops = [];
+
+async function refreshTables(){
+  const res = await fetch('{% url "core:api_list_tables" %}');
+  const json = await res.json();
+  const sel = document.getElementById('filename');
+  sel.innerHTML='';
+  json.tables.forEach(t=>{const o=document.createElement('option');o.value=t.name;o.textContent=t.name;sel.appendChild(o)});
+  if(sel.options.length) { sel.selectedIndex = 0; await loadColumnsForSelected(); }
+}
+
+async function loadColumnsForSelected(){
+  const sel = document.getElementById('filename');
+  const filename = sel.value;
+  if(!filename) return;
+  const res = await fetch('{% url "core:api_table_columns" %}?filename='+encodeURIComponent(filename));
+  const j = await res.json();
+  const colsel = document.getElementById('op_col');
+  colsel.innerHTML='';
+  j.columns.forEach(c=>{ const o = document.createElement('option'); o.value=c; o.textContent=c; colsel.appendChild(o); });
+}
+
+document.getElementById('addOp').onclick = (e)=>{
+  e.preventDefault();
+  const col = document.getElementById('op_col').value;
+  const type = document.getElementById('op_type').value;
+  if(!col) { alert('Select a column'); return; }
+  ops.push({type, column: col});
+  const li = document.createElement('li'); li.textContent = `${type} → ${col}`; document.getElementById('opsList').appendChild(li);
+}
+
+document.getElementById('run').onclick = async ()=>{
+  if(ops.length === 0) { alert('Add at least one filter'); return; }
+  const filename = document.getElementById('filename').value;
+  const res = await fetchWithCSRF('{% url "core:process_pipeline" %}', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({filename, operations: ops})
+  });
+  if(res.ok){
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href=url; a.download = filename.replace(/\.[^.]+$/, '')+'_cleaned.csv'; document.body.appendChild(a); a.click(); a.remove();
+    alert('Pipeline executed and file downloaded!');
+  } else { alert('Pipeline failed'); }
+}
+
+refreshTables();
+document.getElementById('filename').addEventListener('change', loadColumnsForSelected);
+</script>
+
+{% endblock %}

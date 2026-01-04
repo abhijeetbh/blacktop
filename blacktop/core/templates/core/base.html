@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BlackTop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.plot.ly/plotly-2.20.0.min.js"></script>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'core/style.css' %}" />
+    <style>
+      /* Additional inline styles if needed */
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>BlackTop</h1>
+      <!-- <p class="tagline">Formula Student Data Platform</p> -->
+      <nav>
+        <a href="{% url 'core:visualize' %}">Visualize</a>
+        <a href="{% url 'core:process_pipeline' %}">Process</a>
+        <a href="{% url 'core:analyze_page' %}">Analyze</a>
+        <a href="{% url 'core:format_page' %}">Format</a>
+      </nav>
+    </header>
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="footer">
+      <p>Stint #1</p>
+    </footer>
+    <script>
+      // CSRF helper for AJAX fetch requests
+      function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+          const cookies = document.cookie.split(';');
+          for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+              cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+              break;
+            }
+          }
+        }
+        return cookieValue;
+      }
+
+      async function fetchWithCSRF(url, opts={}){
+        opts.headers = opts.headers || {};
+        if (!('X-CSRFToken' in opts.headers)){
+          const csrftoken = getCookie('csrftoken');
+          if (csrftoken) opts.headers['X-CSRFToken'] = csrftoken;
+        }
+        return fetch(url, opts);
+      }
+    </script>
+  </body>
+</html>

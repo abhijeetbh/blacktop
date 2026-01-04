@@ -1,0 +1,136 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Data Formatting & Binning</h2>
+
+<div class="card">
+  <h3>Upload Dataset</h3>
+  <form id="uploadForm" action="{% url 'core:upload_file' %}" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <label>Select CSV or Excel File:</label>
+    <input type="file" name="file" accept=".csv,.xlsx,.xls" />
+    <button type="submit">Upload</button>
+  </form>
+</div>
+
+<div class="section">
+  <div class="section-title">Configure Binning & Aggregation</div>
+  
+  <label>Data File:</label>
+  <select id="filename" class="mb-15"></select>
+
+  <div class="flex-row">
+    <div class="flex-col">
+      <label>Main Column (Binning by):</label>
+      <select id="main" class="mb-10"></select>
+    </div>
+    <div class="flex-col">
+      <label>Class Size (Bin Width):</label>
+      <input id="class" type="number" value="500" min="1" />
+    </div>
+  </div>
+
+  <div class="calc-box">
+    <h4>Add Calculations</h4>
+    <div class="flex-row">
+      <div class="flex-col">
+        <label>Column:</label>
+        <select id="calc_col"></select>
+      </div>
+      <div class="flex-col">
+        <label>Function:</label>
+        <select id="calc_func" class="mb-5">
+          <option value="max">Max Value</option>
+          <option value="mean">Mean (Average)</option>
+          <option value="sum">Sum Total</option>
+          <option value="count">Count</option>
+        </select>
+      </div>
+      <div class="flex-col flex-end">
+        <button id="addCalc" type="button">Add Calc</button>
+      </div>
+    </div>
+  </div>
+
+  <h4>Active Calculations</h4>
+  <ul id="calcList" class="calc-list"></ul>
+
+  <button id="run" class="btn btn-block btn-lg">Generate & Download Excel</button>
+</div>
+
+<script>
+const calcs = [];
+
+async function refreshTables(){
+  const res = await fetch('{% url "core:api_list_tables" %}');
+  const json = await res.json();
+  const sel = document.getElementById('filename'); 
+  sel.innerHTML='';
+  json.tables.forEach(t=>{const o=document.createElement('option');o.value=t.name;o.textContent=t.name;sel.appendChild(o)});
+  if(sel.options.length){ sel.selectedIndex = 0; await loadColumns(); }
+}
+
+async function loadColumns(){
+  const filename = document.getElementById('filename').value;
+  if(!filename) return;
+  const res = await fetch('{% url "core:api_table_columns" %}?filename='+encodeURIComponent(filename));
+  const j = await res.json();
+  const main = document.getElementById('main'); 
+  main.innerHTML='';
+  const calc = document.getElementById('calc_col'); 
+  calc.innerHTML='';
+  j.columns.forEach(c=>{ 
+    const o1=document.createElement('option'); o1.value=c; o1.textContent=c; main.appendChild(o1); 
+    const o2=o1.cloneNode(true); calc.appendChild(o2); 
+  });
+}
+
+document.getElementById('addCalc').onclick = (e)=>{
+  e.preventDefault(); 
+  const col=document.getElementById('calc_col').value; 
+  const func=document.getElementById('calc_func').value; 
+  if(!col) { alert('Select a column'); return; }
+  calcs.push({column:col, func}); 
+  const li=document.createElement('li'); 
+  li.textContent=`${func}(${col})`; 
+  document.getElementById('calcList').appendChild(li); 
+}
+
+document.getElementById('run').onclick = async ()=>{
+  if(calcs.length === 0) { alert('Add at least one calculation'); return; }
+  const filename=document.getElementById('filename').value; 
+  const main_column=document.getElementById('main').value; 
+  const class_size=document.getElementById('class').value;
+  
+  const btn = document.getElementById('run');
+  btn.disabled = true;
+  btn.textContent = 'Generating...';
+  
+  const res = await fetchWithCSRF('{% url "core:format_page" %}', {
+    method:'POST', 
+    headers:{'Content-Type':'application/json'}, 
+    body: JSON.stringify({filename, main_column, class_size, calculations: calcs})
+  });
+  
+  if(res.ok){ 
+    const blob=await res.blob(); 
+    const url=URL.createObjectURL(blob); 
+    const a=document.createElement('a'); 
+    a.href=url; 
+    a.download = filename.replace(/\.[^.]+$/,'')+'_formatted.xlsx'; 
+    document.body.appendChild(a); 
+    a.click(); 
+    a.remove(); 
+    alert('Excel file generated and downloaded!');
+  } else { 
+    alert('Formatting failed'); 
+  }
+  
+  btn.disabled = false;
+  btn.textContent = 'Generate & Download Excel';
+}
+
+refreshTables();
+document.getElementById('filename').addEventListener('change', loadColumns);
+</script>
+
+{% endblock %}

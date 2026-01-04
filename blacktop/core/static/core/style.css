@@ -1,0 +1,968 @@
+/* Style file dropdown selects */
+select#filename, select#tables {
+  background: #000 !important;
+  color: #fff !important;
+  border: 1px solid #444 !important;
+}
+select#filename option, select#tables option {
+  background: #000;
+  color: #fff;
+}
+/* Prevent header and its children from changing on hover */
+/* header:hover, header *:hover {
+  color: inherit !important;
+  background: inherit !important;
+  border-color: inherit !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  filter: none !important;
+  outline: none !important;
+} */
+/* Utility classes for spacing and display */
+.mb-15 { margin-bottom: 15px !important; }
+.mb-10 { margin-bottom: 10px !important; }
+.mb-5 { margin-bottom: 5px !important; }
+.mt-15 { margin-top: 15px !important; }
+.d-none { display: none !important; }
+.btn-block { width: 100% !important; }
+.btn-lg { font-size: 1.1em !important; padding: 15px !important; }
+.flex-end { display: flex !important; align-items: flex-end !important; }
+
+/* Footer styling for .footer class */
+.footer {
+  text-align: center;
+  padding: 20px;
+  color: #999;
+  margin-top: 40px;
+  border-top: 2px solid #333;
+}
+
+/* Box styles for calculations and filters */
+.calc-box, .filter-box {
+  background: #111;
+  padding: 15px;
+  border-left: 4px solid #444;
+  margin: 15px 0;
+  border-radius: 4px;
+}
+.calc-list, .ops-list {
+  background: #111;
+  padding: 15px;
+  border-radius: 4px;
+  min-height: 40px;
+}
+
+/* Remove all hover effects globally */
+/* a:hover, button:hover, .btn:hover, input:hover, select:hover, textarea:hover, label:hover, h1:hover, h2:hover, h3:hover, h4:hover, .card:hover, .section:hover, form:hover, tr:hover, th:hover, td:hover, .flex-row:hover, .flex-col:hover {
+  color: inherit !important;
+  background: inherit !important;
+  border-color: inherit !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  filter: none !important;
+  outline: none !important;
+} */
+/* BlackTop - Classy Neutral Design */
+
+
+/* Minimalist Black & White Serif Theme */
+body {
+  background: #000;
+  color: #fff;
+  font-family: 'Georgia', 'Times New Roman', Times, serif;
+  margin: 0;
+  padding: 0;
+  line-height: 1.7;
+}
+
+header {
+  background: #000;
+  color: #fff;
+  text-align: center;
+  padding: 2.5rem 1rem 1.5rem 1rem;
+}
+
+header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+  letter-spacing: 1px;
+}
+
+header p, .tagline {
+  color: #fff;
+  font-size: 1.1rem;
+  margin: 0 0 1.2rem 0;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 2.2rem;
+  margin-bottom: 0.5rem;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.05rem;
+  font-family: inherit;
+  font-weight: 500;
+  padding: 0.2em 0.5em;
+  border-bottom: 2px solid transparent;
+}
+
+main {
+  max-width: 900px;
+  margin: 2.5rem auto 0 auto;
+  padding: 0 1.5rem;
+}
+
+.card, .section, form {
+  background: #111;
+  color: #fff;
+  border-radius: 8px;
+  padding: 2rem 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: none;
+  border: 1px solid #222;
+}
+
+h2, h3, h4 {
+  font-family: inherit;
+  color: #fff;
+  font-weight: 700;
+  margin-top: 0;
+}
+
+h2 { font-size: 1.5rem; margin-bottom: 1.2rem; }
+h3 { font-size: 1.15rem; margin-bottom: 1rem; }
+h4 { font-size: 1.05rem; margin-bottom: 0.7rem; }
+
+label {
+  display: block;
+  margin: 1.2em 0 0.4em 0;
+  color: #fff;
+  font-size: 1em;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.7em;
+  background: #000;
+  color: #fff;
+  border: 1px solid #444;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1em;
+  margin-bottom: 1em;
+}
+
+button, .btn {
+  background: #fff;
+  color: #000;
+  border: none;
+  border-radius: 4px;
+  padding: 0.7em 1.5em;
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.5em;
+}
+
+button:disabled, .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+a { color: #fff; }
+a:visited { color: #fff; }
+a:active { color: #fff; }
+
+footer {
+  text-align: center;
+  color: #fff;
+  padding: 2rem 0 1rem 0;
+  border-top: 1px solid #222;
+  margin-top: 3rem;
+  font-size: 0.95rem;
+  background: #000;
+}
+
+::-webkit-scrollbar { width: 0; height: 0; }
+
+.section-title {
+  color: var(--secondary);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  margin-bottom: 15px;
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 10px;
+  font-size: 0.95em;
+}
+
+/* Table styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+thead {
+  background: var(--primary);
+  color: white;
+}
+
+th {
+  padding: 10px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.9em;
+  letter-spacing: 0.3px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+td {
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+/* tbody tr:hover {
+  background: rgba(139, 58, 58, 0.05);
+  color: var(--text-light);
+} */
+
+tbody tr:nth-child(even) {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+/* Textarea */
+textarea {
+  resize: vertical;
+  min-height: 100px;
+  font-family: 'Courier New', monospace;
+}
+
+/* Output/Reply box */
+#reply, pre {
+  background: #1F1F1F;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 15px;
+  margin: 20px 0;
+  color: var(--accent);
+  font-family: 'Courier New', monospace;
+  font-size: 0.85em;
+  overflow-x: auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  line-height: 1.5;
+}
+
+/* Flex containers */
+.flex-row {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.flex-col {
+  flex: 1;
+  min-width: 250px;
+}
+
+/* Status messages */
+.success {
+  color: var(--accent);
+  background: rgba(123, 168, 146, 0.1);
+  padding: 12px;
+  border-left: 3px solid var(--accent);
+  margin: 10px 0;
+  border-radius: 3px;
+}
+
+.error {
+  color: #C97B7B;
+  background: rgba(201, 123, 123, 0.1);
+  padding: 12px;
+  border-left: 3px solid #C97B7B;
+  margin: 10px 0;
+  border-radius: 3px;
+}
+
+.warning {
+  color: var(--secondary);
+  background: rgba(212, 175, 133, 0.1);
+  padding: 12px;
+  border-left: 3px solid var(--secondary);
+  margin: 10px 0;
+  border-radius: 3px;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar styling - Kerb colors (yellow and white) */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1F1F1F;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--kerb-white) 0%, var(--kerb-white) 40%, var(--kerb-yellow) 40%, var(--kerb-yellow) 100%);
+  border-radius: 6px;
+}
+
+/* ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #E8E8E8 0%, #E8E8E8 40%, #F0C000 40%, #F0C000 100%);
+} */
+
+/* Firefox scrollbar */
+* {
+  scrollbar-color: linear-gradient(180deg, var(--kerb-white), var(--kerb-yellow)) #1F1F1F;
+  scrollbar-width: thin;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--text-muted);
+  margin-top: 40px;
+  border-top: 1px solid var(--border);
+  font-size: 0.85em;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  header {
+    padding: 20px 15px;
+  }
+
+  header h1 {
+    font-size: 1.8em;
+  }
+
+  nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  nav a {
+    width: 100%;
+    text-align: center;
+  }
+
+  h2 {
+    font-size: 1.4em;
+  }
+
+  main {
+    margin: 15px auto;
+  }
+
+  .flex-row {
+    flex-direction: column;
+  }
+
+  .flex-col {
+    min-width: 100%;
+  }
+
+  table {
+    font-size: 0.85em;
+  }
+
+  th, td {
+    padding: 6px;
+  }
+}
+
+/* Print styles */
+@media print {
+  header, nav, footer {
+    display: none;
+  }
+
+  body {
+    background: rgb(156, 37, 185);
+    color: black;
+  }
+
+  button {
+    display: none;
+  }
+}
+
+
+/* Main content */
+main {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+h2 {
+  font-size: 2em;
+  color: var(--secondary);
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-left: 5px solid var(--primary);
+  padding-left: 15px;
+  text-shadow: 0 0 10px rgba(255, 24, 0, 0.4);
+}
+
+h3 {
+  color: var(--accent);
+  margin-top: 20px;
+  margin-bottom: 12px;
+  font-size: 1.3em;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+h4 {
+  color: var(--secondary);
+  margin-top: 15px;
+  margin-bottom: 10px;
+}
+
+p {
+  color: var(--text-muted);
+  margin-bottom: 15px;
+}
+
+/* Forms & Inputs */
+form {
+  background: var(--card-bg);
+  padding: 20px;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 8px;
+  color: var(--secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.9em;
+  letter-spacing: 1px;
+}
+
+input[type="file"],
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  background: #0F0F0F;
+  border: 2px solid var(--border);
+  color: var(--text-light);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1em;
+  transition: all 0.3s ease;
+  margin-bottom: 5px;
+}
+
+input[type="file"]::file-selector-button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  margin-right: 10px;
+  transition: background 0.3s ease;
+}
+
+/* input[type="file"]::file-selector-button:hover {
+  background: var(--primary-dark);
+} */
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 15px rgba(152, 125, 122, 0.4);
+  background: rgba(220, 160, 7, 0.05);
+}
+
+/* Buttons */
+button {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 4px;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(255, 24, 0, 0.3);
+  margin-right: 10px;
+  margin-top: 10px;
+}
+
+/* button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 24, 0, 0.5);
+  background: linear-gradient(135deg, var(--primary-dark) 0%, #990000 100%);
+} */
+
+button:active {
+  transform: translateY(0);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Cards & Containers */
+.card {
+  background: var(--card-bg);
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+}
+
+/* .card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 6px 20px rgba(255, 24, 0, 0.2);
+  transform: translateY(-2px);
+} */
+
+/* Lists */
+ul, ol {
+  margin-left: 20px;
+  margin-bottom: 15px;
+}
+
+li {
+  margin-bottom: 10px;
+  padding-left: 5px;
+  border-left: 3px solid var(--primary);
+  padding-left: 12px;
+}
+
+/* li:hover {
+  color: var(--accent);
+} */
+
+/* Chart container */
+#chart {
+  background: var(--card-bg);
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  padding: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  margin: 20px 0;
+}
+
+/* Data display sections */
+.section {
+  background: var(--card-bg);
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.section-title {
+  color: var(--secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 10px;
+}
+
+/* Table styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  background: var(--card-bg);
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+thead {
+  background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+}
+
+th {
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+/* tbody tr:hover {
+  background: rgba(255, 24, 0, 0.05);
+  color: var(--text-light);
+} */
+
+tbody tr:nth-child(even) {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* Textarea (for prompts) */
+textarea {
+  resize: vertical;
+  min-height: 100px;
+  font-family: 'Courier New', monospace;
+}
+
+/* Output/Reply box */
+#reply, pre {
+  background: #0F0F0F;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  padding: 15px;
+  margin: 20px 0;
+  color: var(--accent);
+  font-family: 'Courier New', monospace;
+  font-size: 0.9em;
+  overflow-x: auto;
+  box-shadow: 0 4px 12px rgba(0, 255, 65, 0.1);
+}
+
+/* Flex containers */
+.flex-row {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.flex-col {
+  flex: 1;
+  min-width: 250px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  header {
+    padding: 15px;
+  }
+
+  header h1 {
+    font-size: 1.8em;
+  }
+
+  nav {
+    flex-direction: column;
+  }
+
+  nav a {
+    width: 100%;
+    text-align: center;
+  }
+
+  h2 {
+    font-size: 1.5em;
+  }
+
+  main {
+    margin: 15px auto;
+  }
+
+  .flex-row {
+    flex-direction: column;
+  }
+
+  .flex-col {
+    min-width: 100%;
+  }
+
+  table {
+    font-size: 0.9em;
+  }
+
+  th, td {
+    padding: 8px;
+  }
+}
+
+/* Loading state */
+.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Status messages */
+.success {
+  color: var(--accent);
+  background: rgba(0, 255, 65, 0.1);
+  padding: 12px;
+  border-left: 4px solid var(--accent);
+  margin: 10px 0;
+  border-radius: 4px;
+}
+
+.error {
+  color: #FF6B6B;
+  background: rgba(255, 107, 107, 0.1);
+  padding: 12px;
+  border-left: 4px solid #FF6B6B;
+  margin: 10px 0;
+  border-radius: 4px;
+}
+
+.warning {
+  color: var(--secondary);
+  background: rgba(255, 215, 0, 0.1);
+  padding: 12px;
+  border-left: 4px solid var(--secondary);
+  margin: 10px 0;
+  border-radius: 4px;
+}
+
+/* Checkered flag pattern (optional decoration) */
+.checkered {
+  background-image:
+    linear-gradient(45deg, #FF1800 25%, transparent 25%),
+    linear-gradient(-45deg, #FF1800 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #FF1800 75%),
+    linear-gradient(-45deg, transparent 75%, #FF1800 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  background-repeat: repeat;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--dark-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 5px;
+}
+
+/* ::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-dark);
+} */
+
+/* Print styles */
+@media print {
+  header, nav {
+    display: none;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+
+  button {
+    display: none;
+  }
+}
+
+/* Enforce: no hover effects, intuitive colors, and no custom scroll effects */
+/* Background should scroll with the page (no parallax) */
+body {
+  background-attachment: scroll !important;
+  color: var(--text-light, #F5F5F5) !important; /* light text on dark background */
+}
+
+/* Neutralize hover states globally */
+/* nav a:hover,
+button:hover,
+.btn:hover,
+input[type="file"]::file-selector-button:hover,
+select:hover,
+input:hover,
+textarea:hover {
+  background: transparent !important;
+  color: inherit !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: none !important;
+} */
+
+/* Reset scrollbar to default (no custom styling) */
+::-webkit-scrollbar {
+  width: initial !important;
+  height: initial !important;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-thumb {
+  background: initial !important;
+  border-radius: 0 !important;
+}
+
+/* Ensure inputs and buttons are high contrast and static */
+input, textarea, select {
+  transition: none !important;
+  box-shadow: none !important;
+}
+
+/* Final overrides to ensure neutral palette, fonts and fixed road background apply */
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+  background-image: url('/static/core/track2.jpg') !important;
+  background-position: center top !important;
+  background-repeat: repeat-y !important;
+  background-attachment: fixed !important;
+  background-size: auto !important;
+  background-color: var(--bg, #F7F6F4) !important;
+  color: var(--text, #222222) !important;
+}
+
+body::before {
+  background: rgba(247,246,244,0.25) !important;
+}
+
+header h1 {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif !important;
+  color: var(--text-contrast, #F5F6F7) !important;
+  font-weight: 600 !important;
+}
+
+nav a {
+  color: var(--text-contrast, #F5F6F7) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+button, .btn {
+  transition: none !important;
+}
+
+/* button:hover, .btn:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 18px rgba(33,33,33,0.08) !important;
+} */
+
+/* Contrast override: enforce dark background + light text and readable surfaces */
+:root {
+  --bg-contrast: #0B0D10;    /* page background (dark) */
+  --text-contrast: #F5F6F7;  /* primary light text */
+  --surface-contrast: #0F1720; /* card surface */
+  --muted-contrast: #9AA0A6; /* muted text */
+  --border-contrast: #1B2024; /* borders */
+  --card-alpha-contrast: 0.92;
+}
+
+body {
+  background-color: var(--bg-contrast) !important;
+  color: var(--text-contrast) !important;
+}
+
+.card, form {
+  background: rgba(15,23,32,var(--card-alpha-contrast)) !important;
+  color: var(--text-contrast) !important;
+  border: 1px solid var(--border-contrast) !important;
+}
+
+header, nav, .tagline {
+  color: var(--text-contrast) !important;
+}
+
+input, textarea, select {
+  background: rgba(255,255,255,0.03) !important;
+  color: var(--text-contrast) !important;
+  border: 1px solid var(--border-contrast) !important;
+}
+
+button, .btn, input[type="file"]::file-selector-button {
+  background: transparent !important;
+  color: var(--text-contrast) !important;
+  border: 1px solid var(--border-contrast) !important;
+}
+
+/* Ensure no accidental legacy variables override contrast */
+*[style*="color: #D4AF85"] { color: var(--text-contrast) !important; }
+
+/* Strong final enforcement: ensure header/nav/buttons and inputs are high-contrast */
+html, body {
+  background-color: #0B0D10 !important;
+  color: #F5F7FA !important;
+  background-attachment: scroll !important;
+}
+
+header {
+  background: #0B0D10 !important;
+  border-bottom: 1px solid #1B2024 !important;
+}
+
+header h1, .tagline, nav a {
+  color: #F5F7FA !important;
+}
+
+nav a {
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+button, .btn {
+  background: #0F1720 !important;
+  color: #F5F7FA !important;
+  border: 1px solid #1B2024 !important;
+}
+
+input, select, textarea {
+  background: rgba(0, 0, 0, 0.03) !important;
+  color: #ffffff !important;
+  border: 1px solid #1B2024 !important;
+}
+
+/* Remove any hover color changes */
+/* *:hover { color: inherit !important; background: transparent !important; box-shadow: none !important; } */
+
+

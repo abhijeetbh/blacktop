@@ -1,0 +1,80 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Data Visualization</h2>
+
+<div class="card">
+  <h3>Upload Dataset</h3>
+  <form id="uploadForm" action="{% url 'core:upload_file' %}" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <label>Select CSV or Excel File:</label>
+    <input type="file" name="file" accept=".csv,.xlsx,.xls" />
+    <button type="submit">Upload</button>
+  </form>
+</div>
+
+<div class="section">
+  <div class="section-title">Available Tables</div>
+  <div class="flex-row">
+    <div class="flex-col">
+      <label>Select File:</label>
+      <select id="tables" class="mb-10"></select>
+      <button id="loadCols" class="btn btn-block">Load Columns</button>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="colsArea" class="d-none">
+  <div class="section-title">Select Columns to Visualize</div>
+  <div id="checkboxes"></div>
+  <button id="plotBtn" class="btn btn-block mt-15">Generate Chart</button>
+</div>
+
+<div id="chart" class="chart"></div>
+
+<script>
+async function refreshTables(){
+  const res = await fetch('{% url "core:api_list_tables" %}');
+  const json = await res.json();
+  const sel = document.getElementById('tables');
+  sel.innerHTML='';
+  json.tables.forEach(t=>{const o=document.createElement('option');o.value=t.name;o.textContent=t.name;sel.appendChild(o)});
+}
+
+document.getElementById('loadCols').addEventListener('click', async ()=>{
+  const sel = document.getElementById('tables');
+  const filename = sel.value;
+  if (!filename) { alert('Please select a file'); return; }
+  const res = await fetch('{% url "core:api_table_columns" %}?filename='+encodeURIComponent(filename));
+  const json = await res.json();
+  const area = document.getElementById('colsArea');
+  const cbArea = document.getElementById('checkboxes');
+  cbArea.innerHTML='';
+  if (json.columns.length === 0) { alert('No columns found'); return; }
+  json.columns.forEach(c=>{
+    const cb = document.createElement('input');cb.type='checkbox';cb.value=c;cb.id='col_'+c;cb.style.marginRight='8px';
+    const lbl = document.createElement('label');lbl.htmlFor='col_'+c;lbl.textContent=c;lbl.style.display='inline';lbl.style.marginRight='20px';
+    const div = document.createElement('div');div.style.marginBottom='8px';div.appendChild(cb);div.appendChild(lbl);
+    cbArea.appendChild(div);
+  });
+  area.style.display='block';
+});
+
+document.getElementById('plotBtn').addEventListener('click', async (e)=>{
+  e.preventDefault();
+  const sel = document.getElementById('tables');
+  const filename = sel.value;
+  const boxes = document.querySelectorAll('#checkboxes input[type=checkbox]:checked');
+  const cols = Array.from(boxes).map(b=>b.value);
+  if (cols.length === 0) { alert('Select at least one column'); return; }
+  const resp = await fetch('{% url "core:api_chart_data" %}?filename='+encodeURIComponent(filename)+'&cols='+encodeURIComponent(JSON.stringify(cols)));
+  const j = await resp.json();
+  const data = [];
+  for(const k in j.data){ data.push({x: Array.from({length:j.data[k].length}, (_,i)=>i), y:j.data[k], name:k, mode:'lines', line:{width:2}}); }
+  const layout = {title: {text: filename, font:{color:'#F5F7FA', size:18}}, plot_bgcolor:'#0F1720', paper_bgcolor:'#0B0D10', font:{color:'#F5F7FA'}, xaxis:{gridcolor:'#1B2024'}, yaxis:{gridcolor:'#1B2024'}};
+  Plotly.newPlot('chart', data, layout, {responsive: true});
+});
+
+refreshTables();
+</script>
+
+{% endblock %}
